@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "versionsealfolio"
+version = "0.1.0"
+description = "Check static version metadata across Python, npm and changelog."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "0BSD"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+versionsealfolio = "versionsealfolio:main"
+
+[tool.setuptools]
+py-modules = ["versionsealfolio"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

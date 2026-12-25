@@ -1,0 +1,17 @@
+{
+  "expected": "1.2.3",
+  "sources": [
+    {
+      "path": "demo.toml",
+      "kind": "pyproject"
+    },
+    {
+      "path": "demo.json",
+      "kind": "package_json"
+    },
+    {
+      "path": "CHANGE.md",
+      "kind": "changelog"
+    }
+  ]
+}

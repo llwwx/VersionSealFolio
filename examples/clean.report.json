@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "sources": 3,
+    "mismatches": 0
+  },
+  "details": {
+    "expected": "1.2.3",
+    "sources": [
+      {
+        "path": "demo.toml",
+        "kind": "pyproject",
+        "version": "1.2.3",
+        "reason": null
+      },
+      {
+        "path": "demo.json",
+        "kind": "package_json",
+        "version": "1.2.3",
+        "reason": null
+      },
+      {
+        "path": "CHANGE.md",
+        "kind": "changelog",
+        "version": "1.2.3",
+        "reason": null
+      }
+    ]
+  }
+}
