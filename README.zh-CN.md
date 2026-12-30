@@ -38,6 +38,8 @@ python versionsealfolio.py examples/module.json --json
 
 为模块选择 `kind: "python_module"`。文件中应有唯一一条顶层字符串赋值，例如 `__version__: str = "1.2.3"`。程序只检查语法树。计算表达式、条件分支赋值及多次写入会标记为 `missing_static_version`，语法错误按输入无效处理。不会执行文件中的 Python 语句。
 
+模块级的 `from other import __version__` 或 `def __version__(): ...` 等显式绑定可能覆盖版本声明，因此会触发复核。同名的函数局部变量、类属性和推导式循环变量不会影响模块版本。声明了 `global __version__` 后的写入计入模块作用域。工具不解析通配符导入或运行时修改。
+
 扫描更新日志时跳过围栏示例。包的 JSON 文件拒绝重复键、非对象根节点和非字符串版本值。版本逐字比较。报告只核对声明，无法推断动态构建最终生成的版本。
 
 ## 为什么用 VersionSealFolio

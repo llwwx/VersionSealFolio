@@ -38,6 +38,8 @@ Reported `summary`
 
 Choose `kind: "python_module"` for a file containing one top-level string assignment such as `__version__: str = "1.2.3"`. The parser inspects the syntax tree. It reports `missing_static_version` for computed values, conditional assignments and multiple writes. Syntax errors are invalid input. No Python statements in the file are executed.
 
+An explicit binding such as `from other import __version__` or `def __version__(): ...` can replace that assignment and triggers review. A function-local variable, a class attribute or a comprehension loop variable with the same name leaves the module version intact. Writes declared `global __version__` count as module writes. The check does not resolve wildcard imports or runtime modifications.
+
 Changelog scanning ignores fenced examples. Package JSON rejects duplicate keys, malformed roots and non-string version values. All versions are compared as exact strings. The report checks declarations and cannot determine which version a dynamic build would emit.
 
 ## Why VersionSealFolio?

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
 import sys
@@ -58,21 +59,69 @@ PROJECT = "VersionSealFolio"
 TAGLINE = "Check static version metadata across Python, npm and changelog."
 
 
+class _VersionBindings(ast.NodeVisitor):
+    """Collect explicit writes to the module name, including non-Name AST nodes."""
+
+    def __init__(self):
+        self.writes = []
+        self.module_scope = True
+
+    def _record(self, node, name):
+        if self.module_scope and name == "__version__":
+            self.writes.append(node)
+
+    def visit_Name(self, node):
+        if isinstance(node.ctx, (ast.Store, ast.Del)):
+            self._record(node, node.id)
+
+    def visit_alias(self, node):
+        # Without "as", import pkg.sub binds pkg.
+        self._record(node, node.asname or node.name.partition(".")[0])
+
+    def visit_Global(self, node):
+        if "__version__" in node.names:
+            self.module_scope = True
+
+    def _definition(self, node):
+        self._record(node, node.name)
+        # Defaults, decorators and class bases are in the enclosing scope.
+        for child in ast.iter_child_nodes(node):
+            if not isinstance(child, ast.stmt):
+                self.visit(child)
+        outer = self.module_scope
+        self.module_scope = False
+        for statement in node.body:
+            self.visit(statement)
+        self.module_scope = outer
+
+    visit_FunctionDef = visit_AsyncFunctionDef = visit_ClassDef = _definition
+
+    def visit_Lambda(self, node):
+        self.visit(node.args)
+
+    def visit_comprehension(self, node):
+        # Loop targets stay local. Assignment expressions can bind outside.
+        self.visit(node.iter)
+        for test in node.ifs:
+            self.visit(test)
+
+    def generic_visit(self, node):
+        if isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
+            self._record(node, node.name)
+        elif isinstance(node, ast.MatchMapping):
+            self._record(node, node.rest)
+        super().generic_visit(node)
+
+
 def _module_version(source):
     """Accept a single direct literal assignment. Never import or evaluate the file."""
-    import ast
-
     try:
         tree = ast.parse(source)
     except SyntaxError as exc:
         raise ValueError(f"invalid Python syntax at line {exc.lineno}") from exc
-    writes = [
-        node
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Name)
-        and node.id == "__version__"
-        and isinstance(node.ctx, (ast.Store, ast.Del))
-    ]
+    bindings = _VersionBindings()
+    bindings.visit(tree)
+    writes = bindings.writes
     if len(writes) != 1:
         return None
     for statement in tree.body:
