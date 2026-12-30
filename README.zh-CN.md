@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="VersionSealFolio · 实际 pyproject.toml、package.json、变更日志版本一致性" width="100%">
-
-**发布前找出 Python 模块与打包元数据之间的版本偏差。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+<img src="assets/banner.zh-CN.svg" alt="VersionSealFolio · 版本号都更新了吗？" width="100%">
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/VersionSealFolio/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
-
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+**比对项目文件与 Python 模块字面量中的版本号，无需导入包即可找出发布前遗漏的声明。**
+
+[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 [项目元数据](examples/demo.toml) 写的是 `1.2.3`，但 [version.py](examples/version.py) 还停留在 `1.2.2`。检查过程不导入包。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python versionsealfolio.py examples/module.json --json
 ```
 
 [输入](examples/module.json) → [完整报告](examples/module.report.json)，`REVIEW`，退出码 `1`。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 输入
 
@@ -33,6 +36,12 @@ python versionsealfolio.py examples/module.json --json
 ```json
 {"sources":2,"mismatches":1}
 ```
+
+</details>
+
+<img src="assets/concept.zh-CN.svg" alt="demo.toml 与预期的 1.2.3 一致。version.py 的声明仍为 1.2.2，落后一个补丁版本。" width="100%">
+
+> 打包前复核 version.py。检查器直接读取源码，无需运行包的初始化代码。
 
 ## 哪些版本声明可以静态读取？
 
@@ -48,7 +57,9 @@ python versionsealfolio.py examples/module.json --json
 - JSON 清单保留旧版本。
 - 动态版本无法静态核对。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · mismatches" width="100%">
+## 工作原理
+
+按清单读取 `pyproject.toml`、`package.json`、Python 模块和 `CHANGELOG.md`，逐一核对预期版本。文件缺失、元数据为动态值或缺少版本标题都会出现在报告中。
 
 ## 快速开始
 
@@ -66,11 +77,7 @@ versionsealfolio examples/clean.json --json
 versionsealfolio examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="VersionSealFolio 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按清单读取 `pyproject.toml`、`package.json`、Python 模块和 `CHANGELOG.md`，逐一核对预期版本。文件缺失、元数据为动态值或缺少版本标题都会出现在报告中。
+<img src="assets/demo.zh-CN.svg" alt="VersionSealFolio 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -152,6 +159,8 @@ versionsealfolio [-h] [--version] [--json] input
 Python 静态元数据遵循 [pyproject.toml 规范](https://packaging.python.org/en/latest/specifications/pyproject-toml/)。VersionSealFolio 逐字核对文件间的版本声明，不解析发布标签。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

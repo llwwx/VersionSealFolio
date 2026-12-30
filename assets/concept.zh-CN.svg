@@ -1,31 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>VersionSealFolio · 更新日志落后于软件包。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">更新日志落后于软件包。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">mismatches</text>
-<text x="449" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="203" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">sources</text>
-<text x="449" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="52" y="277" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="277" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">mismatches</text>
-<text x="910" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="203" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="203" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">sources</text>
-<text x="910" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="277" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="277" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">版本号都更新了吗？</title>
+<desc id="desc">demo.toml 与预期的 1.2.3 一致。version.py 的声明仍为 1.2.2，落后一个补丁版本。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#fbf5e7" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#2e3032" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >一处版本声明仍未更新</text>
+<text x="1156.0" y="54.0" fill="#5f5f5d" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >expected   1.2.3</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#d0ccc1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="48.0" y="149.0" fill="#2e3032" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="620" text-anchor="start" letter-spacing="0" xml:space="preserve" >demo.toml</text>
+<g transform="translate(533 139) rotate(0) scale(1.25)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#19635b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M48.00 173.00 L548.00 173.00" fill="none" stroke="#d0ccc1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="48.00" y="194.00" width="143.00" height="91.00" rx="9" fill="#fdfbf5" stroke="none" stroke-width="1" />
+<text x="119.5" y="255.8" fill="#2e3032" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="48.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >1</text>
+<circle cx="206.00" cy="268.00" r="4.00" fill="#5f5f5d" stroke="none" stroke-width="1" />
+<text x="119.0" y="323.0" fill="#5f5f5d" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >主版本</text>
+<rect x="221.00" y="194.00" width="143.00" height="91.00" rx="9" fill="#fdfbf5" stroke="none" stroke-width="1" />
+<text x="292.5" y="255.8" fill="#2e3032" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="48.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2</text>
+<circle cx="379.00" cy="268.00" r="4.00" fill="#5f5f5d" stroke="none" stroke-width="1" />
+<text x="292.0" y="323.0" fill="#5f5f5d" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >次版本</text>
+<rect x="394.00" y="194.00" width="143.00" height="91.00" rx="9" fill="#d9dfd2" stroke="none" stroke-width="1" />
+<text x="465.5" y="255.8" fill="#19635b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="48.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >3</text>
+<text x="465.0" y="323.0" fill="#19635b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >补丁</text>
+<text x="642.0" y="149.0" fill="#2e3032" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="620" text-anchor="start" letter-spacing="0" xml:space="preserve" >version.py</text>
+<g transform="translate(1127 139) rotate(0) scale(1.25)">
+<path d="M-7 -7 L7 7 M-7 7 L7 -7" fill="none" stroke="#9d2c2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M642.00 173.00 L1142.00 173.00" fill="none" stroke="#d0ccc1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="642.00" y="194.00" width="143.00" height="91.00" rx="9" fill="#fdfbf5" stroke="none" stroke-width="1" />
+<text x="713.5" y="255.8" fill="#2e3032" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="48.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >1</text>
+<circle cx="800.00" cy="268.00" r="4.00" fill="#5f5f5d" stroke="none" stroke-width="1" />
+<text x="713.0" y="323.0" fill="#5f5f5d" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >主版本</text>
+<rect x="815.00" y="194.00" width="143.00" height="91.00" rx="9" fill="#fdfbf5" stroke="none" stroke-width="1" />
+<text x="886.5" y="255.8" fill="#2e3032" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="48.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2</text>
+<circle cx="973.00" cy="268.00" r="4.00" fill="#5f5f5d" stroke="none" stroke-width="1" />
+<text x="886.0" y="323.0" fill="#5f5f5d" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >次版本</text>
+<rect x="988.00" y="194.00" width="143.00" height="91.00" rx="9" fill="#edd7cb" stroke="none" stroke-width="1" />
+<text x="1059.5" y="255.8" fill="#9d2c2e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="48.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2</text>
+<text x="1059.0" y="323.0" fill="#9d2c2e" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >补丁</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#2e3032" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#fbf5e7" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >静态读取两处声明，无需导入模块</text>
+<text x="1154.0" y="413.0" fill="#fbf5e7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >version_mismatch   1</text>
 </svg>

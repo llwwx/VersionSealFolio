@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="VersionSealFolio · Check static version metadata across Python, npm and changelog." width="100%">
-
-**Catch a stale Python module version before a package release.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="VersionSealFolio · Did every file get the new version?" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/VersionSealFolio/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Check release versions across project files and literal Python module declarations without importing package code.**
+
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 The [project file](examples/demo.toml) says `1.2.3`, while [version.py](examples/version.py) still declares `1.2.2`. The checker finds the mismatch without importing the package.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python versionsealfolio.py examples/module.json --json
 ```
 
 [Input](examples/module.json) → [Full report](examples/module.report.json) · `REVIEW` · exit `1`.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Input
 
@@ -33,6 +36,12 @@ Reported `summary`
 ```json
 {"sources":2,"mismatches":1}
 ```
+
+</details>
+
+<img src="assets/concept.svg" alt="demo.toml matches 1.2.3. The declaration in version.py still reads 1.2.2, one patch release behind." width="100%">
+
+> Review version.py before packaging. The check reads its source and does not need to execute the package initializer.
 
 ## Which declarations can be read statically?
 
@@ -48,7 +57,9 @@ Changelog scanning ignores fenced examples. Package JSON rejects duplicate keys,
 - A JSON manifest retains an old version.
 - A dynamic version cannot be checked statically.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · mismatches" width="100%">
+## How it works
+
+Read pyproject.toml, package.json, Python modules and CHANGELOG.md paths from one manifest, compare explicit version strings to declared release version. Report missing/dynamic metadata and absent release heading.
 
 ## Quick start
 
@@ -66,11 +77,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 versionsealfolio examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="VersionSealFolio terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Read pyproject.toml, package.json, Python modules and CHANGELOG.md paths from one manifest, compare explicit version strings to declared release version. Report missing/dynamic metadata and absent release heading.
+<img src="assets/demo.svg" alt="VersionSealFolio terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -152,6 +159,8 @@ Exact string matching, not full PEP 440 or SemVer equivalence. Dynamic pyproject
 Static Python metadata follows the [pyproject.toml specification](https://packaging.python.org/en/latest/specifications/pyproject-toml/). This tool checks exact cross-file agreement rather than interpreting release tags.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
