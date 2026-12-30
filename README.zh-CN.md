@@ -68,7 +68,7 @@ versionsealfolio examples/flagged.json
 
 ## 工作原理
 
-expected 是非空版本字符串。sources 指定 path 及 pyproject、package_json、changelog 或 python_module 类型，日志读取首个版本形式的二级标题。
+按清单读取 `pyproject.toml`、`package.json`、Python 模块和 `CHANGELOG.md`，逐一核对预期版本。文件缺失、元数据为动态值或缺少版本标题都会出现在报告中。
 
 ## 集成示例
 
@@ -109,7 +109,7 @@ versionsealfolio examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`expected` 是非空版本字符串。`sources` 的每项包含 `path` 和 `kind`，类型可选 `pyproject`、`package_json`、`changelog` 或 `python_module`。更新日志检查首个版本形式的二级标题，如 `## 1.2.3` 或 `## [1.2.3] - 日期`。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -143,7 +143,11 @@ versionsealfolio [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-逐字比较版本，不执行包代码，也不猜测动态版本。
+版本逐字比较，不按 PEP 440 或 SemVer 判断等价性。动态声明的 Python 包版本需要复核。检查过程不导入包，也不修改文件。
+
+## 参考规范
+
+Python 静态元数据遵循 [pyproject.toml 规范](https://packaging.python.org/en/latest/specifications/pyproject-toml/)。VersionSealFolio 逐字核对文件间的版本声明，不解析发布标签。
 
 ## 开发验证
 
