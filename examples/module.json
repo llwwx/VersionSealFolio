@@ -1,0 +1,13 @@
+{
+  "expected": "1.2.3",
+  "sources": [
+    {
+      "path": "demo.toml",
+      "kind": "pyproject"
+    },
+    {
+      "path": "version.py",
+      "kind": "python_module"
+    }
+  ]
+}

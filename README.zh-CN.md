@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="VersionSealFolio · 实际 pyproject.toml、package.json、变更日志版本一致性" width="100%">
 
-**实际 pyproject.toml、package.json、变更日志版本一致性**
+**发布前找出 Python 模块与打包元数据之间的版本偏差。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+[项目元数据](examples/demo.toml) 写的是 `1.2.3`，但 [version.py](examples/version.py) 还停留在 `1.2.2`。检查过程不导入包。
+
+```bash
+python versionsealfolio.py examples/module.json --json
+```
+
+[输入](examples/module.json) → [完整报告](examples/module.report.json)，`REVIEW`，退出码 `1`。
+
+输入
+
+```json
+{"expected":"1.2.3","sources":[{"path":"demo.toml","kind":"pyproject"},{"path":"version.py","kind":"python_module"}]}
+```
+
+报告中的 `summary`
+
+```json
+{"sources":2,"mismatches":1}
+```
+
+## 哪些版本声明可以静态读取？
+
+为模块选择 `kind: "python_module"`。文件中应有唯一一条顶层字符串赋值，例如 `__version__: str = "1.2.3"`。程序只检查语法树。计算表达式、条件分支赋值及多次写入会标记为 `missing_static_version`，语法错误按输入无效处理。不会执行文件中的 Python 语句。
+
+扫描更新日志时跳过围栏示例。包的 JSON 文件拒绝重复键、非对象根节点和非字符串版本值。版本逐字比较。报告只核对声明，无法推断动态构建最终生成的版本。
 
 ## 为什么用 VersionSealFolio
 
@@ -40,7 +68,7 @@ versionsealfolio examples/flagged.json
 
 ## 工作原理
 
-expected 是非空版本字符串。sources 指定 path 及 pyproject、package_json 或 changelog 类型，日志读取首个版本形式的二级标题。
+expected 是非空版本字符串。sources 指定 path 及 pyproject、package_json、changelog 或 python_module 类型，日志读取首个版本形式的二级标题。
 
 ## 集成示例
 

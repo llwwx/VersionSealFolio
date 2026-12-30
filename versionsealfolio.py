@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Check static version metadata across Python, npm and changelog."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -51,10 +58,78 @@ PROJECT = "VersionSealFolio"
 TAGLINE = "Check static version metadata across Python, npm and changelog."
 
 
-def analyze(data, base_dir):
+def _module_version(source):
+    """Accept a single direct literal assignment. Never import or evaluate the file."""
+    import ast
+
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as exc:
+        raise ValueError(f"invalid Python syntax at line {exc.lineno}") from exc
+    writes = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Name)
+        and node.id == "__version__"
+        and isinstance(node.ctx, (ast.Store, ast.Del))
+    ]
+    if len(writes) != 1:
+        return None
+    for statement in tree.body:
+        if isinstance(statement, ast.Assign) and statement.targets == writes:
+            value = statement.value
+        elif isinstance(statement, ast.AnnAssign) and statement.target is writes[0]:
+            value = statement.value
+        else:
+            continue
+        if isinstance(value, ast.Constant) and isinstance(value.value, str):
+            return value.value
+    return None
+
+
+def _changelog_version(text):
+    """Skip fenced examples that contain version-like headings."""
     import re
+
+    marker = None
+    for line in text.splitlines():
+        if marker is not None:
+            stripped = line.strip()
+            if len(stripped) >= len(marker) and not stripped.strip(marker[0]):
+                marker = None
+            continue
+        opening = re.match(r"^ {0,3}(\x60{3,}|~{3,})", line)
+        if opening:
+            marker = opening[1]
+            continue
+        found = re.match(r"^ {0,3}##[ \t]+\[?v?([0-9]+\.[0-9]+[^\s\]]*)\]?(?:\s|$)", line)
+        if found:
+            return found[1]
+    return None
+
+
+def _version(kind, text):
     import tomllib
 
+    if kind == "changelog":
+        return _changelog_version(text)
+    if kind == "python_module":
+        return _module_version(text)
+    if kind == "pyproject":
+        metadata = tomllib.loads(text).get("project", {})
+    else:
+        metadata = json.loads(
+            text, object_pairs_hook=_object, parse_constant=_constant, parse_float=_finite_float
+        )
+    if not isinstance(metadata, dict):
+        raise ValueError(f"{kind} metadata must be an object")
+    value = metadata.get("version")
+    if value is not None and not isinstance(value, str):
+        raise ValueError(f"{kind} version must be a string")
+    return value
+
+
+def analyze(data, base_dir):
     expected = data["expected"]
     if not isinstance(expected, str) or not expected:
         raise ValueError("invalid expected version")
@@ -71,7 +146,7 @@ def analyze(data, base_dir):
             or p in seen
             or any(x in p for x in ("\\", ":"))
             or any(x in ("", ".", "..") for x in p.split("/"))
-            or kind not in ("pyproject", "package_json", "changelog")
+            or kind not in ("pyproject", "package_json", "changelog", "python_module")
         ):
             raise ValueError("invalid source")
         seen.add(p)
@@ -86,13 +161,7 @@ def analyze(data, base_dir):
             raise ValueError("source too large")
         else:
             txt = path.read_text(encoding="utf-8-sig")
-            if kind == "pyproject":
-                value = tomllib.loads(txt).get("project", {}).get("version")
-            elif kind == "package_json":
-                value = json.loads(txt).get("version")
-            else:
-                m = re.search(r"^##\s+\[?v?([0-9]+\.[0-9]+[^\s\]]*)\]?(?:\s|$)", txt, re.M)
-                value = m.group(1) if m else None
+            value = _version(kind, txt)
             if value is None:
                 reason = "missing_static_version"
             elif value != expected:
@@ -117,12 +186,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

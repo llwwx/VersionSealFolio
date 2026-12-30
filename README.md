@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="VersionSealFolio · Check static version metadata across Python, npm and changelog." width="100%">
 
-**Check static version metadata across Python, npm and changelog.**
+**Catch a stale Python module version before a package release.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+The [project file](examples/demo.toml) says `1.2.3`, while [version.py](examples/version.py) still declares `1.2.2`. The checker finds the mismatch without importing the package.
+
+```bash
+python versionsealfolio.py examples/module.json --json
+```
+
+[Input](examples/module.json) → [Full report](examples/module.report.json) · `REVIEW` · exit `1`.
+
+Input
+
+```json
+{"expected":"1.2.3","sources":[{"path":"demo.toml","kind":"pyproject"},{"path":"version.py","kind":"python_module"}]}
+```
+
+Reported `summary`
+
+```json
+{"sources":2,"mismatches":1}
+```
+
+## Which declarations can be read statically?
+
+Choose `kind: "python_module"` for a file containing one top-level string assignment such as `__version__: str = "1.2.3"`. The parser inspects the syntax tree. It reports `missing_static_version` for computed values, conditional assignments and multiple writes. Syntax errors are invalid input. No Python statements in the file are executed.
+
+Changelog scanning ignores fenced examples. Package JSON rejects duplicate keys, malformed roots and non-string version values. All versions are compared as exact strings. The report checks declarations and cannot determine which version a dynamic build would emit.
 
 ## Why VersionSealFolio?
 
@@ -40,7 +68,7 @@ versionsealfolio examples/flagged.json
 
 ## How it works
 
-Read actual pyproject.toml, package.json and CHANGELOG.md paths from one manifest, compare explicit version strings to declared release version. Report missing/dynamic metadata and absent release heading.
+Read pyproject.toml, package.json, Python modules and CHANGELOG.md paths from one manifest, compare explicit version strings to declared release version. Report missing/dynamic metadata and absent release heading.
 
 ## Integration
 
@@ -81,7 +109,7 @@ versionsealfolio examples/clean.json --json > report.json
 
 ## Input and output
 
-expected version nonempty string; sources [{path,kind:pyproject/package_json/changelog}]. Changelog first version-like level-2 heading must match expected (## 1.2.3 or ## [1.2.3] - date).
+expected version nonempty string; sources [{path,kind:pyproject/package_json/changelog/python_module}]. Changelog first version-like level-2 heading must match expected (## 1.2.3 or ## [1.2.3] - date).
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
